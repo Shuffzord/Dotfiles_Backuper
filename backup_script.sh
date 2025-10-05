@@ -22,9 +22,9 @@ yay -Qqem > "$AUR_PACKAGES_FILE" || { echo "Error: Could not export AUR packages
 
 # 2. Copy .config and .local/share
 echo "Copying ~/.config to backup directory (excluding google-chrome and chromium)..."
-rsync -aL --exclude 'google-chrome' --exclude 'chromium' --exclude 'steam' "$HOME/.config/" "$BACKUP_DIR/.config/" || { echo "Error: Could not copy ~/.config."; rm -rf "$BACKUP_DIR"; exit 1; }
+rsync -aL --exclude-from='/home/mihai/.backup_exclude' "$HOME/.config/" "$BACKUP_DIR/.config/" || { echo "Error: Could not copy ~/.config."; rm -rf "$BACKUP_DIR"; exit 1; }
 echo "Copying ~/.local/share to backup directory..."
-rsync -aL --exclude 'nvim' --exclude 'Steam' "$HOME/.local/share/" "$BACKUP_DIR/.local/share/" || { echo "Error: Could not copy ~/.local/share."; rm -rf "$BACKUP_DIR"; exit 1; }
+rsync -aL --exclude-from='/home/mihai/.backup_exclude' "$HOME/.local/share/" "$BACKUP_DIR/.local/share/" || { echo "Error: Could not copy ~/.local/share."; rm -rf "$BACKUP_DIR"; exit 1; }
 
 # 3. Compress them along with the package lists
 echo "Creating compressed archive: $BACKUP_ARCHIVE"
