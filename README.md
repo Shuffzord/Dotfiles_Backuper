@@ -11,3 +11,4 @@ backup_script.sh: This script creates a comprehensive backup of the user's envir
    2. Asks for confirmation before overwriting the ~/.config and ~/.local/share directories.
    3. Asks for confirmation before reinstalling all Pacman packages from the backup list.
    4. Asks for confirmation before reinstalling all AUR packages (using yay) from the backup list.
+<img width="650" height="152" alt="image" src="https://github.com/user-attachments/assets/1c7838cf-bc7f-4a71-af82-13900d83ef32" />
