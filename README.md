@@ -1,8 +1,7 @@
 backup_script.sh: This script creates a comprehensive backup of the user's environment. It performs the following
   actions:
-   1. Exports lists of installed Pacman and AUR packages.
-   2. Copies the ~/.config and ~/.local/share directories, excluding cache-heavy folders like google-chrome, chromium,
-      and steam.
+   1. Exports lists of installed Pacman and AUR packages. Ignores the directories from exclude.txt
+   2. Copies the ~/.config and ~/.local/share directories.
    3. Compresses all the backed-up files and package lists into a single timestamped .tar.gz archive in the home
       directory.
 
